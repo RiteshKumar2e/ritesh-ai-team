@@ -30,6 +30,12 @@ Ek agent se kaam:
 | Saathi | `@agent-saathi Is JD se mera resume match karo: ...` |
 | Kaptaan | `@agent-kaptaan 10 ghante hain, demo kal hai. Plan banao` |
 
+## Meeting
+
+    /meeting Password reset is hafte banayein ya nahi?
+
+Chhe agents project padh kar apni baat rakhte hain, ek round behas hoti hai, aur faisla tum lete ho. Phir meeting browser mein chalti hai: jo bole wo highlight hota hai, caption aur awaaz ke saath. Meeting mein koi code nahi badalta. Files `ai-team/meetings/` mein rehti hain. Chhe agents chalte hain, isliye ek agent se zyada usage lagta hai.
+
 ## Pehle ye bharo
 
 1. `ai-team/PROJECTS.md`: jo project chal raha hai use `ACTIVE` karo.
@@ -52,4 +58,4 @@ Local SQLite chahiye toh `ai-team/config.json` mein `"blockLocalDatabase": false
 
 ## Hatana
 
-`.claude/agents/`, `.claude/skills/team*`, `.claude/hooks/team-guard.mjs` aur `ai-team/` se team ki files hatao, aur `.claude/settings.json` se `team-guard.mjs` wala hook.
+`.claude/agents/`, `.claude/skills/team*`, `.claude/skills/meeting`, `.claude/hooks/team-guard.mjs` aur `ai-team/` se team ki files hatao, aur `.claude/settings.json` se `team-guard.mjs` wala hook.

@@ -60,3 +60,13 @@ test('installer: merge, idempotent, no overwrite, dry run', () => {
   assert.equal(fs.readFileSync(f('.gitignore'), 'utf8').match(/ai-team/g).length, 1);
   fs.rmSync(d, { recursive: true });
 });
+test('meeting: page banta hai, galat data rukta hai', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'meet ')), j = path.join(d, 'm.json');
+  const go = (m) => { fs.writeFileSync(j, JSON.stringify(m)); return spawnSync('node', [path.join(kit, 'claude/skills/meeting/build.mjs'), j], { encoding: 'utf8' }); };
+  assert.equal(go({ title: 'T', lines: [{ who: 'mistri', text: "</script><b>$& $'" }] }).status, 0);
+  const h = fs.readFileSync(path.join(d, 'm.html'), 'utf8');
+  assert.ok(h.includes("\\u003c/script>\\u003cb>$& $'")); assert.ok(!h.includes('"__MEETING__"'));
+  assert.equal(go({ title: 'T', lines: [{ who: 'chiku', text: 'x' }] }).status, 1);
+  assert.equal(go({ title: 'T', lines: [{ who: 'mistri', text: 'x'.repeat(241) }] }).status, 1);
+  fs.rmSync(d, { recursive: true });
+});
